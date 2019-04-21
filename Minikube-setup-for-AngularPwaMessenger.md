@@ -8,8 +8,8 @@ Lets have a look at both steps.
 
 To install the AngularPwaMessenger in Minikube you need to run:
 
-helm delete –purge messenger
-helm install ./ –name messenger –set serviceType=NodePort
+`helm delete –purge messenger`
+`helm install ./ –name messenger –set serviceType=NodePort`
 
 The steps can be found in [helm.sh](https://github.com/Angular2Guy/AngularPwaMessenger/blob/master/src/helm/helm.sh).
 
