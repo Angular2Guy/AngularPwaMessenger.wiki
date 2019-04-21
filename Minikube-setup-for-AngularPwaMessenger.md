@@ -9,19 +9,20 @@ Lets have a look at both steps.
 To install the AngularPwaMessenger in Minikube you need to run:
 
 `helm delete –purge messenger`
+
 `helm install ./ –name messenger –set serviceType=NodePort`
 
 The steps can be found in [helm.sh](https://github.com/Angular2Guy/AngularPwaMessenger/blob/master/src/helm/helm.sh).
 
 Then the AngularPwaMessenger is available on a Port of Minikube.
 
-The Minikube ip can be found by ‘minikube ip’ and the port can be found by ‘kubectl get svc’. Then you can use the Messenger with Firefox.
+The Minikube ip can be found by `minikube ip` and the port can be found by `kubectl get svc`. Then you can use the Messenger with Firefox.
 
 The AngularPwaMessenger uses the crypto api of the browser and that is on Chrome only available if you use localhost or a trusted tls connection. For Chrome a second step is needed.
 
 First check your Minikube ip. If it is 192.168.99.100 you can use the selfsigned Tls certificates of the project otherwise you need to make your own.
 
-add a the line ‘192.168.99.100  minikube’ to the hosts file of your OS.
+add a the line `192.168.99.100  minikube` to the hosts file of your OS.
 add Ingress to Minikube. Ingress can route, loadbalance and add Tls.
 run ‘kubectl create secret tls minikube-tls –cert=ca.crt –key=ca.key’ to add the Tls certificates to Minikube.
 run ‘kubectl create -f ./ingress.yaml’ to setup ingress to support Tls and send the requests to ‘minikube’ to the angularpwa pod. If ingress already exists run ‘kubectl replace -f ./ingress.yaml’
