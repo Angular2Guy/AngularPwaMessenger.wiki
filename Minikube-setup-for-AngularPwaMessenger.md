@@ -24,8 +24,12 @@ First check your Minikube ip. If it is 192.168.99.100 you can use the selfsigned
 
 add a the line `192.168.99.100  minikube` to the hosts file of your OS.
 add Ingress to Minikube. Ingress can route, loadbalance and add Tls.
-run ‘kubectl create secret tls minikube-tls –cert=ca.crt –key=ca.key’ to add the Tls certificates to Minikube.
-run ‘kubectl create -f ./ingress.yaml’ to setup ingress to support Tls and send the requests to ‘minikube’ to the angularpwa pod. If ingress already exists run ‘kubectl replace -f ./ingress.yaml’
+
+run `kubectl create secret tls minikube-tls –cert=ca.crt –key=ca.key` to add the Tls certificates to Minikube.
+
+run `kubectl create -f ./ingress.yaml` to setup ingress to support Tls and send the requests to ‘minikube’ to the 
+angularpwa pod. If ingress already exists run `kubectl replace -f ./ingress.yaml`
+
 Open Chrome and add the ca.crt file in the settings under authorities and trust it for Ssl encrypted web sites.
 
 The steps can be found in [addIngress.sh](https://github.com/Angular2Guy/AngularPwaMessenger/blob/master/src/helm/addIngress.sh).
@@ -34,11 +38,15 @@ Chrome and Firefox will show that the connection is unsafe but the crypto api wo
 
 If your Minikube ip is not 192.168.99.100 you need to make your own ca.crt and ca.key files. You need to put your Minikube ip in the hosts file and edit the [csr.conf](https://github.com/Angular2Guy/AngularPwaMessenger/blob/master/src/helm/csr.conf) file. Replace 192.168.99.100 with your Minikube ip and run these commands to create your certificate:
 
-openssl genrsa -out ca.key 2048
-openssl req -x509 -new -key ca.key -sha256 -nodes -keyout ca.key -out ca.crt -subj “/CN=minikube” -days 3650
-openssl genrsa -out server.key 2048
-openssl req -new -key server.key -out server.csr -config csr.conf
-openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out server.crt -days 3650 -extensions v3_ext -extfile csr.conf
+`openssl genrsa -out ca.key 2048`
+
+`openssl req -x509 -new -key ca.key -sha256 -nodes -keyout ca.key -out ca.crt -subj “/CN=minikube” -days 3650`
+
+`openssl genrsa -out server.key 2048`
+
+`openssl req -new -key server.key -out server.csr -config csr.conf`
+
+`openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out server.crt -days 3650 -extensions v3_ext -extfile csr.conf`
 
 The steps can be found in [addIngress.sh](https://github.com/Angular2Guy/AngularPwaMessenger/blob/master/src/helm/addIngress.sh).
 
