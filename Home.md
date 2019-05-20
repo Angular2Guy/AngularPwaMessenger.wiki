@@ -1,4 +1,4 @@
-[Main Design](https://github.com/Angular2Guy/AngularPwaMessenger/wiki/Application-Design)
+[Application Design](https://github.com/Angular2Guy/AngularPwaMessenger/wiki/Application-Design)
 
 [Setup](https://github.com/Angular2Guy/AngularPwaMessenger/wiki/Setup)
 
