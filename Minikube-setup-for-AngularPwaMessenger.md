@@ -1,5 +1,7 @@
 The reason for the Minikube(version **1.0.0** required) setup is to make the AngularPwaMessenger easyly testable. With the tools of Kubernetes and Helm the the project can be setup and run without a local MongoDB. The Image of the project can be found at [hub.docker.com](https://hub.docker.com/r/angular2guy/angularpwamessenger).
 
+For anything else than testing replace the 'jwtTokenSecrect' in the 'values.yaml' file with a random alphanumeric string.
+
 The project has a 2 Step process to make it run on Minikube:
 
 Running the Helm chart for the basic setup. It runs with Firefox.
