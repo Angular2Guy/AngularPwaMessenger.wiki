@@ -1,6 +1,6 @@
 The reason for the Minikube(version **1.0.0** required) setup is to make the AngularPwaMessenger easyly testable. With the tools of Kubernetes and Helm the the project can be setup and run without a local MongoDB. The Image of the project can be found at [hub.docker.com](https://hub.docker.com/r/angular2guy/angularpwamessenger).
 
-For anything else than testing replace the 'jwtTokenSecrect' in the 'values.yaml' file with a random alphanumeric string.
+For anything else than testing replace the 'jwtTokenSecrect' in the '[values.yaml](https://github.com/Angular2Guy/AngularPwaMessenger/blob/master/src/helm/values.yaml)' file with a random alphanumeric string of the same length or longer.
 
 The project has a 2 Step process to make it run on Minikube:
 
@@ -22,7 +22,7 @@ The Minikube ip can be found by `minikube ip` and the port can be found by `kube
 
 The AngularPwaMessenger uses the crypto api of the browser and that is on Chrome only available if you use localhost or a trusted tls connection. For Chrome a second step is needed.
 
-First check your Minikube ip. If it is 192.168.99.100 you can use the selfsigned Tls certificates of the project otherwise you need to make your own.
+First check your Minikube ip. If it is 192.168.99.100 you can use the selfsigned Tls certificates of the project otherwise you need to make your own. Make sure that the ingress addon is enabled in minikube.
 
 add a the line `192.168.99.100  minikube` to the hosts file of your OS.
 add Ingress to Minikube. Ingress can route, loadbalance and add Tls.
