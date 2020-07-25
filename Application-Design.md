@@ -6,6 +6,6 @@ The frontend is build with the Pwa support of Angular. It uses the Dexie library
 The frontend can be found in the directory: [angular/messenger](https://github.com/Angular2Guy/AngularPwaMessenger/tree/master/src/angular/messenger)
 
 ## Backend
-The backend is build as a Spring Boot application with a MongoDb database. It stores the contacts with the encrypted keys and the encrypted messages. The contacts are used by the client to add communication partners and are stored permanently. The messages are stored until the receiver has polled them and the sender has polled the received flag of the message. After that the message is removed to save storage space. There is a limit to the maximum size of a single Message of 3 MB and a limit to the combined size of the messages of 1 user of 15 MB. 
+The backend is build as a Spring Boot application with a MongoDb database. It stores the contacts with the encrypted keys and the encrypted messages. The contacts are used by the client to add communication partners and are stored permanently. The messages are stored until the receiver has polled them and the sender has polled the received flag of the message. After that the message is removed to save storage space. There is a limit to the maximum size of a single Message of 3 MB and a limit to the combined size of the messages of 1 user of 15 MB. Messages that are older than 30 days are removed at 0.05 o'clock each day.
 The backend can be found in the directory: [Main](https://github.com/Angular2Guy/AngularPwaMessenger/tree/master/src/main)
 
